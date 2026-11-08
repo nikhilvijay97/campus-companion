@@ -1,0 +1,10 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Notifications</h1><p class="muted">Stay up to date with your marketplace, rentals and community activity.</p></div>
+  <button class="btn btn-secondary" id="mark-all-btn">✓ Mark all as read</button>
+</div>
+<div class="card" id="notif-list"><div class="card-pad"><div class="skeleton skel-line"></div><div class="skeleton skel-line" style="width:70%"></div></div></div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/pages/notifications.js' %}"></script>{% endblock %}

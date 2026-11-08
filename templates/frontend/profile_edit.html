@@ -1,0 +1,33 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head"><div><h1>Edit Profile</h1><p class="muted">Update your personal and academic details.</p></div></div>
+<div class="card card-pad fade-in" style="max-width:640px">
+  <form id="edit-profile-form" enctype="multipart/form-data" novalidate>
+    <div class="field">
+      <label>Profile Photo</label>
+      <div class="flex gap-2" style="align-items:center">
+        <div class="avatar" id="edit-avatar-preview" style="width:64px;height:64px;font-size:22px">?</div>
+        <input class="input" type="file" name="profile_photo" accept=".jpg,.jpeg,.png,.webp">
+      </div>
+      <div class="error-text" data-error-for="profile_photo"></div>
+    </div>
+    <div class="field"><label>Full Name</label><input class="input" type="text" name="full_name" required><div class="error-text" data-error-for="full_name"></div></div>
+    <div class="row-2">
+      <div class="field"><label>Admission Number</label><input class="input" type="text" disabled></div>
+      <div class="field"><label>College Email</label><input class="input" type="text" disabled></div>
+    </div>
+    <div class="field"><label>Phone Number</label><input class="input" type="text" name="phone_number" required><div class="error-text" data-error-for="phone_number"></div></div>
+    <div class="row-2">
+      <div class="field"><label>Department</label><select class="input" name="department" id="edit-department"></select><div class="error-text" data-error-for="department"></div></div>
+      <div class="field"><label>Semester</label><select class="input" name="semester" id="edit-semester"></select><div class="error-text" data-error-for="semester"></div></div>
+    </div>
+    <div class="error-text show" id="edit-general" style="margin-bottom:12px"></div>
+    <div class="flex gap-2">
+      <button class="btn btn-primary" type="submit" id="edit-btn">Save Changes</button>
+      <a href="{% url 'frontend:profile' %}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/pages/profile_edit.js' %}"></script>{% endblock %}

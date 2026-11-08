@@ -1,0 +1,15 @@
+{% extends "frontend/guest_base.html" %}
+{% block body %}
+<div class="flex-center" style="min-height:100vh;flex-direction:column;gap:14px">
+  <div class="spinner dark"></div>
+  <p>Logging you out…</p>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+(async () => {
+  try { await CC.apiFetch("/logout", { method: "POST" }); } catch (e) {}
+  window.location.href = "{% url 'frontend:landing' %}";
+})();
+</script>
+{% endblock %}

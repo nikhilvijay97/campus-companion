@@ -1,0 +1,13 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head">
+  <div><h1>My Profile</h1><p class="muted">Your account information and contribution stats.</p></div>
+  <a href="{% url 'frontend:profile_edit' %}" class="btn btn-primary">✏️ Edit Profile</a>
+</div>
+<div id="profile-wrap" class="row-2" style="grid-template-columns:1fr 2fr;align-items:start;gap:22px">
+  <div class="skeleton" style="height:320px"></div>
+  <div class="skeleton" style="height:320px"></div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/pages/profile.js' %}"></script>{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Report a Problem</h1><p class="muted">Help us keep Campus Companion safe and trustworthy.</p></div>
+  <a href="{% url 'frontend:reports_history' %}" class="btn btn-secondary">My Reports</a>
+</div>
+<div class="card card-pad fade-in" style="max-width:600px">
+  <form id="report-form-page" novalidate>
+    <p class="muted" style="font-size:12.5px">At least one target is required: a product, a resource, or a user.</p>
+    <div class="row-2">
+      <div class="field"><label>Related Product ID <span class="muted">(optional)</span></label>
+        <input class="input" type="number" name="product" placeholder="Product ID">
+        <div class="error-text" data-error-for="product"></div>
+      </div>
+      <div class="field"><label>Related Resource ID <span class="muted">(optional)</span></label>
+        <input class="input" type="number" name="resource" placeholder="Resource ID">
+        <div class="error-text" data-error-for="resource"></div>
+      </div>
+    </div>
+    <div class="field"><label>Reported User ID <span class="muted">(optional)</span></label>
+      <input class="input" type="number" name="reported_user" placeholder="User ID">
+      <div class="error-text" data-error-for="reported_user"></div>
+      <div class="hint">Find IDs in the URL of a product, resource, or chat page.</div>
+    </div>
+    <div class="field"><label>Reason</label>
+      <select class="input" name="reason" required>
+        <option value="FAKE_PRODUCT">Fake Product</option>
+        <option value="SPAM">Spam</option>
+        <option value="WRONG_CATEGORY">Wrong Category</option>
+        <option value="INAPPROPRIATE_NOTES">Inappropriate Notes</option>
+        <option value="DUPLICATE_CONTENT">Duplicate Content</option>
+      </select>
+    </div>
+    <div class="field"><label>Details</label><textarea class="input" name="details" rows="4" placeholder="Describe the issue…"></textarea></div>
+    <div class="error-text show" id="rp-general" style="margin-bottom:12px"></div>
+    <button class="btn btn-danger btn-block" type="submit" id="rp-submit">Submit Report</button>
+  </form>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/pages/reports.js' %}"></script>{% endblock %}

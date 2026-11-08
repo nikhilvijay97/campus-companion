@@ -1,0 +1,25 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Community Resources</h1><p class="muted">Question papers, notes, handwritten notes and lab records shared by students.</p></div>
+  <a href="{% url 'frontend:community_upload' %}" class="btn btn-primary">+ Share a Resource</a>
+</div>
+<div class="chip-row mb-2" id="type-chips">
+  <button class="chip active" data-type="">All</button>
+  <button class="chip" data-type="QUESTION_PAPER">📝 Question Papers</button>
+  <button class="chip" data-type="PDF_NOTES">📄 PDF Notes</button>
+  <button class="chip" data-type="HANDWRITTEN_NOTES">✍️ Handwritten Notes</button>
+  <button class="chip" data-type="LAB_RECORD">🧪 Lab Records</button>
+</div>
+<div class="filters-bar">
+  <input class="input" id="cm-search" placeholder="Search resources…" style="max-width:240px">
+  <select class="input" id="cm-department"><option value="">All Departments</option></select>
+  <select class="input" id="cm-semester"><option value="">All Semesters</option></select>
+</div>
+<div id="cm-grid"></div>
+<div id="cm-pagination" class="pagination"></div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/pages/community_list.js' %}"></script>
+{% endblock %}

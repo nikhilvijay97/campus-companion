@@ -1,0 +1,33 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Marketplace</h1><p class="muted">Buy and sell with your fellow students.</p></div>
+  <div class="flex gap-2">
+    <a href="{% url 'frontend:marketplace_my' %}" class="btn btn-secondary">My Listings</a>
+    <a href="{% url 'frontend:marketplace_upload' %}" class="btn btn-primary">+ Sell an Item</a>
+  </div>
+</div>
+
+<div class="filters-bar">
+  <input class="input" id="mp-search" placeholder="Search products…" style="max-width:260px">
+  <select class="input" id="mp-category"><option value="">All Categories</option></select>
+  <select class="input" id="mp-condition">
+    <option value="">Any Condition</option>
+    <option value="NEW">New</option><option value="LIKE_NEW">Like New</option>
+    <option value="GOOD">Good</option><option value="FAIR">Fair</option><option value="USED">Used</option>
+  </select>
+  <select class="input" id="mp-sort">
+    <option value="-created_at">Newest First</option>
+    <option value="price">Price: Low to High</option>
+    <option value="-price">Price: High to Low</option>
+  </select>
+</div>
+
+<div id="mp-grid">{{ "" }}</div>
+<div id="mp-pagination" class="pagination"></div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/pages/cards.js' %}"></script>
+<script src="{% static 'js/pages/marketplace_list.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head"><div><h1>Rewards</h1><p class="muted">Earn points for approved contributions and redeem them for perks.</p></div></div>
+
+<div class="row-2" style="grid-template-columns:1fr 1.4fr;gap:22px;align-items:start">
+  <div>
+    <div class="card card-pad text-center fade-in" style="background:linear-gradient(135deg,#4338ca,#7c3aed 60%,#0ea5a2);color:#fff">
+      <div style="font-size:12px;opacity:.85;letter-spacing:.05em;text-transform:uppercase;font-weight:700">Total Reward Points</div>
+      <div style="font-size:44px;font-weight:800;font-family:Sora;margin:6px 0" id="rw-points">—</div>
+      <span class="badge" id="rw-badge" style="background:rgba(255,255,255,.22);color:#fff">Loading…</span>
+    </div>
+
+    <div class="section-title mt-3">Redeem Points</div>
+    <div class="card card-pad">
+      <form id="redeem-form">
+        <div class="field"><label>Reward</label>
+          <select class="input" name="reward_type" id="redeem-type" required>
+            <option value="">Loading rewards…</option>
+          </select>
+        </div>
+        <div class="field"><label>Cost</label><input class="input" type="text" id="redeem-points-input" readonly></div>
+        <div class="error-text show" id="redeem-general"></div>
+        <button class="btn btn-primary btn-block" type="submit" id="redeem-btn">Redeem Now</button>
+      </form>
+    </div>
+  </div>
+
+  <div>
+    <div class="section-title">Contributor Badges</div>
+    <div class="grid-cards mb-3" style="grid-template-columns:repeat(2,1fr)">
+      <div class="card card-pad text-center"><span class="badge badge-bronze mb-1">Bronze</span><p style="font-size:12px">0 – 499 pts</p></div>
+      <div class="card card-pad text-center"><span class="badge badge-silver mb-1">Silver</span><p style="font-size:12px">500 – 999 pts</p></div>
+      <div class="card card-pad text-center"><span class="badge badge-gold mb-1">Gold</span><p style="font-size:12px">1000 – 1999 pts</p></div>
+      <div class="card card-pad text-center"><span class="badge badge-platinum mb-1">Platinum</span><p style="font-size:12px">2000+ pts</p></div>
+    </div>
+    <div class="section-title">Points History</div>
+    <div class="card" id="rw-history"><div class="card-pad"><div class="skeleton skel-line"></div></div></div>
+
+    <div class="section-title mt-3">My Redemption Requests</div>
+    <div class="card" id="rw-redemptions"><div class="card-pad"><div class="skeleton skel-line"></div></div></div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/pages/rewards.js' %}"></script>{% endblock %}

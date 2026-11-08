@@ -1,0 +1,15 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head"><div><h1>Product Approvals</h1><p class="muted">Review marketplace listings before they go live.</p></div></div>
+<div class="tab-row mb-2">
+  <button class="tab-btn active" data-status="PENDING">Pending</button>
+  <button class="tab-btn" data-status="APPROVED">Approved</button>
+  <button class="tab-btn" data-status="REJECTED">Rejected</button>
+</div>
+<div id="ap-grid"></div>
+<div id="ap-pagination" class="pagination"></div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/pages/cards.js' %}"></script>
+<script src="{% static 'js/pages/admin_products.js' %}"></script>{% endblock %}

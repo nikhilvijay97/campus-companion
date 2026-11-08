@@ -1,0 +1,62 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'frontend:community_list' %}">Community</a> / Share a Resource</div>
+<div class="page-head"><div><h1>Share a Resource</h1><p class="muted">Earn reward points once an admin approves your upload.</p></div></div>
+
+<div class="card card-pad fade-in" style="max-width:680px">
+  <div class="tab-row mb-2" id="type-tabs">
+    <button type="button" class="tab-btn active" data-type="QUESTION_PAPER">📝 Question Paper</button>
+    <button type="button" class="tab-btn" data-type="PDF_NOTES">📄 PDF Notes</button>
+    <button type="button" class="tab-btn" data-type="HANDWRITTEN_NOTES">✍️ Handwritten Notes</button>
+    <button type="button" class="tab-btn" data-type="LAB_RECORD">🧪 Lab Record</button>
+  </div>
+
+  <form id="resource-form" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="resource_type" id="rf-type" value="QUESTION_PAPER">
+    <div class="field"><label>Title</label><input class="input" type="text" name="title" required><div class="error-text" data-error-for="title"></div></div>
+    <div class="field"><label>Description <span class="muted">(optional)</span></label><textarea class="input" name="description" rows="3"></textarea></div>
+
+    <div class="row-3">
+      <div class="field"><label>Department</label><select class="input" name="department" id="rf-department" required><option value="">Select</option></select><div class="error-text" data-error-for="department"></div></div>
+      <div class="field"><label>Semester</label><select class="input" name="semester" id="rf-semester" required><option value="">Select department first</option></select><div class="error-text" data-error-for="semester"></div></div>
+      <div class="field"><label>Subject</label><select class="input" name="subject" id="rf-subject" required><option value="">Select semester first</option></select><div class="error-text" data-error-for="subject"></div></div>
+    </div>
+
+    <div class="row-2" id="qp-fields">
+      <div class="field"><label>Exam Type</label>
+        <select class="input" name="exam_type" id="rf-examtype">
+          <option value="">Select</option>
+          <option value="Mid Semester">Mid Semester</option>
+          <option value="End Semester">End Semester</option>
+          <option value="Internal Assessment">Internal Assessment</option>
+          <option value="Supplementary">Supplementary</option>
+          <option value="Quiz">Quiz</option>
+        </select>
+        <div class="error-text" data-error-for="exam_type"></div>
+      </div>
+      <div class="field"><label>Exam Year</label><input class="input" type="number" name="exam_year" id="rf-examyear" min="2000" max="2100" placeholder="e.g. 2024"><div class="error-text" data-error-for="exam_year"></div></div>
+    </div>
+
+    <div id="dup-warning" class="duplicate-warning hidden mb-2">
+      <span>⚠️</span><span>This question paper already exists in our records. You cannot upload a duplicate.</span>
+    </div>
+
+    <div class="field">
+      <label>File <span class="muted">(PDF, JPG or PNG)</span></label>
+      <label class="file-drop" id="rf-drop">
+        <div>📁 Click to upload your file</div>
+        <div class="fname" id="rf-fname"></div>
+        <input type="file" name="file_path" id="rf-file" accept=".pdf,.jpg,.jpeg,.png" hidden>
+      </label>
+      <div class="error-text" data-error-for="file_path"></div>
+    </div>
+
+    <div class="error-text show" id="rf-general" style="margin-bottom:12px"></div>
+    <button class="btn btn-primary btn-block" type="submit" id="rf-submit">Submit for Approval</button>
+  </form>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/pages/community_upload.js' %}"></script>
+{% endblock %}

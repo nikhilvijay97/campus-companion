@@ -1,0 +1,7 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head"><div><h1>Messages</h1><p class="muted">Chat with sellers, buyers and rental owners.</p></div></div>
+<div class="card" id="inbox-list" style="max-width:640px"><div class="card-pad"><div class="skeleton skel-line"></div><div class="skeleton skel-line" style="width:70%"></div></div></div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/pages/chat_inbox.js' %}"></script>{% endblock %}

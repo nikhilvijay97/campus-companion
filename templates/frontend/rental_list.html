@@ -1,0 +1,21 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Rentals</h1><p class="muted">Rent items from fellow students or list your own for rent.</p></div>
+  <div class="flex gap-2">
+    <a href="{% url 'frontend:rental_my' %}" class="btn btn-secondary">My Rentals</a>
+    <a href="{% url 'frontend:rental_upload' %}" class="btn btn-primary">+ List an Item</a>
+  </div>
+</div>
+<div class="filters-bar">
+  <input class="input" id="rt-search" placeholder="Search rental items…" style="max-width:260px">
+  <select class="input" id="rt-category"><option value="">All Categories</option></select>
+</div>
+<div id="rt-grid"></div>
+<div id="rt-pagination" class="pagination"></div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/pages/cards.js' %}"></script>
+<script src="{% static 'js/pages/rental_list.js' %}"></script>
+{% endblock %}

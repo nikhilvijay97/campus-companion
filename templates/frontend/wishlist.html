@@ -1,0 +1,10 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head"><div><h1>My Wishlist</h1><p class="muted">Products you've saved for later.</p></div></div>
+<div id="wl-grid"></div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/pages/cards.js' %}"></script>
+<script src="{% static 'js/pages/wishlist.js' %}"></script>
+{% endblock %}

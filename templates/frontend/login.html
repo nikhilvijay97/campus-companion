@@ -1,0 +1,72 @@
+{% extends "frontend/guest_base.html" %}
+{% block body %}
+<div class="auth-shell">
+  <div class="auth-visual">
+    <div class="brand"><div class="logo-dot" style="background:rgba(255,255,255,0.18)">CC</div> Campus Companion</div>
+    <div>
+      <h1 class="headline">Welcome back to your campus hub.</h1>
+      <p class="sub">Log in to buy, sell, rent, share notes, and keep earning reward points.</p>
+    </div>
+    <div class="stats">
+      <div><b>1,200+</b><span>Active listings</span></div>
+      <div><b>4</b><span>Resource types</span></div>
+      <div><b>100%</b><span>Verified students</span></div>
+    </div>
+  </div>
+  <div class="auth-form-wrap">
+    <div class="auth-card glass-strong fade-in">
+      <h1>Log in</h1>
+      <p class="mb-2">Use your Admission Number or College Email.</p>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label>Admission Number or College Email</label>
+          <input class="input" type="text" name="username" placeholder="e.g. CS21045 or you@college.edu" required autofocus>
+          <div class="error-text" data-error-for="username"></div>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input class="input" type="password" name="password" placeholder="••••••••" required>
+          <div class="error-text" data-error-for="password"></div>
+        </div>
+        <div class="error-text show" id="login-general" style="margin-bottom:12px"></div>
+        <button class="btn btn-primary btn-block btn-lg" type="submit" id="login-btn">Log In</button>
+      </form>
+      <div class="auth-links">
+        <a href="{% url 'frontend:forgot_password' %}">Forgot password?</a>
+        <a href="{% url 'frontend:register' %}">Create an account</a>
+      </div>
+      <div class="social-divider">NEW HERE</div>
+      <a href="{% url 'frontend:register' %}" class="btn btn-secondary btn-block">Register as a Student</a>
+      <p class="text-center mt-2" style="font-size:12px"><a href="{% url 'frontend:landing' %}">&larr; Back to home</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.getElementById("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const btn = document.getElementById("login-btn");
+  const general = document.getElementById("login-general");
+  general.classList.remove("show"); general.textContent = "";
+  CC.applyFieldErrors(form, {});
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Logging in…';
+  try {
+    const payload = Object.fromEntries(new FormData(form).entries());
+    await CC.apiFetch("/login", { method: "POST", body: payload });
+    CC.toast("Welcome back!", "success");
+    const params = new URLSearchParams(window.location.search);
+    window.location.href = params.get("next") || "{% url 'frontend:dashboard' %}";
+  } catch (err) {
+    if (err.data && typeof err.data === "object" && !err.data.non_field_errors && !err.data.detail) {
+      CC.applyFieldErrors(form, err.data);
+    } else {
+      general.textContent = CC.firstError(err.data);
+      general.classList.add("show");
+    }
+    btn.disabled = false; btn.innerHTML = "Log In";
+  }
+});
+</script>
+{% endblock %}

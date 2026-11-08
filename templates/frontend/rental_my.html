@@ -1,0 +1,17 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head">
+  <div><h1>My Rentals</h1><p class="muted">Items you've listed and rentals you've requested.</p></div>
+  <a href="{% url 'frontend:rental_upload' %}" class="btn btn-primary">+ List an Item</a>
+</div>
+<div class="tab-row mb-2">
+  <button class="tab-btn active" data-tab="owned">My Listings</button>
+  <button class="tab-btn" data-tab="requested">My Requests</button>
+</div>
+<div id="owned-panel"><div class="skeleton" style="height:200px"></div></div>
+<div id="requested-panel" class="hidden"><div class="skeleton" style="height:200px"></div></div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/pages/rental_my.js' %}"></script>
+{% endblock %}

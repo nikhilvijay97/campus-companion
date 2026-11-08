@@ -1,0 +1,137 @@
+{% extends "frontend/guest_base.html" %}
+{% block body %}
+<div class="auth-shell">
+  <div class="auth-visual">
+    <div class="brand"><div class="logo-dot" style="background:rgba(255,255,255,0.18)">CC</div> Campus Companion</div>
+    <div>
+      <h1 class="headline">Join a verified student community.</h1>
+      <p class="sub">Register with your student ID card — our admin team verifies every account for a safe campus marketplace.</p>
+    </div>
+    <div class="stats">
+      <div><b>2 min</b><span>To register</span></div>
+      <div><b>Secure</b><span>ID verification</span></div>
+      <div><b>Free</b><span>Always</span></div>
+    </div>
+  </div>
+  <div class="auth-form-wrap" style="padding-top:24px;padding-bottom:24px">
+    <div class="auth-card glass-strong fade-in" style="max-width:520px">
+      <h1>Create your account</h1>
+      <p class="mb-2">Your account will be reviewed by an admin before you can log in.</p>
+      <form id="register-form" novalidate enctype="multipart/form-data">
+        <div class="field">
+          <label>Full Name</label>
+          <input class="input" type="text" name="full_name" required>
+          <div class="error-text" data-error-for="full_name"></div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Admission Number</label>
+            <input class="input" type="text" name="admission_number" required>
+            <div class="error-text" data-error-for="admission_number"></div>
+          </div>
+          <div class="field">
+            <label>College Email</label>
+            <input class="input" type="email" name="college_email" required>
+            <div class="error-text" data-error-for="college_email"></div>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Phone Number</label>
+            <input class="input" type="text" name="phone_number" placeholder="+91XXXXXXXXXX" required>
+            <div class="error-text" data-error-for="phone_number"></div>
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input class="input" type="password" name="password" minlength="8" required>
+            <div class="error-text" data-error-for="password"></div>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Department</label>
+            <select class="input" name="department" id="reg-department" required><option value="">Select department</option></select>
+            <div class="error-text" data-error-for="department"></div>
+          </div>
+          <div class="field">
+            <label>Semester</label>
+            <select class="input" name="semester" id="reg-semester" required><option value="">Select department first</option></select>
+            <div class="error-text" data-error-for="semester"></div>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Profile Photo <span class="muted">(optional)</span></label>
+            <input class="input" type="file" name="profile_photo" accept=".jpg,.jpeg,.png,.webp">
+            <div class="error-text" data-error-for="profile_photo"></div>
+          </div>
+          <div class="field">
+            <label>Student ID Card <span class="muted">(required)</span></label>
+            <input class="input" type="file" name="student_id_card" accept=".jpg,.jpeg,.png,.webp" required>
+            <div class="error-text" data-error-for="student_id_card"></div>
+          </div>
+        </div>
+        <div class="error-text show" id="reg-general" style="margin-bottom:12px"></div>
+        <button class="btn btn-primary btn-block btn-lg" type="submit" id="reg-btn">Create Account</button>
+      </form>
+      <p class="text-center mt-2" style="font-size:13px">Already have an account? <a href="{% url 'frontend:login' %}" style="color:var(--brand-600);font-weight:700">Log in</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+const deptSelect = document.getElementById("reg-department");
+const semSelect = document.getElementById("reg-semester");
+
+async function loadDepartments() {
+  try {
+    const data = await CC.apiFetch("/departments");
+    const list = data.results || data;
+    deptSelect.innerHTML = '<option value="">Select department</option>' +
+      list.map(d => `<option value="${d.id}">${CC.escapeHtml(d.department_name)}</option>`).join("");
+  } catch (e) { CC.toast("Could not load departments.", "error"); }
+}
+async function loadSemesters(deptId) {
+  if (!deptId) { semSelect.innerHTML = '<option value="">Select department first</option>'; return; }
+  semSelect.innerHTML = '<option>Loading…</option>';
+  try {
+    const data = await CC.apiFetch("/semesters" + CC.qs({ department: deptId }));
+    const list = data.results || data;
+    semSelect.innerHTML = '<option value="">Select semester</option>' +
+      list.map(s => `<option value="${s.id}">${CC.escapeHtml(s.semester_name)}</option>`).join("");
+  } catch (e) { semSelect.innerHTML = '<option value="">Could not load</option>'; }
+}
+deptSelect.addEventListener("change", () => loadSemesters(deptSelect.value));
+loadDepartments();
+
+document.getElementById("register-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const btn = document.getElementById("reg-btn");
+  const general = document.getElementById("reg-general");
+  general.classList.remove("show"); general.textContent = "";
+  CC.applyFieldErrors(form, {});
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Creating account…';
+  try {
+    const fd = new FormData(form);
+    const photoInput = form.querySelector('[name="profile_photo"]');
+    if (photoInput && !photoInput.files.length) fd.delete("profile_photo");
+    await CC.apiFetch("/register", { method: "POST", body: fd });
+    CC.toast("Registration submitted! Await admin approval.", "success", 6000);
+    setTimeout(() => window.location.href = "{% url 'frontend:login' %}", 1200);
+  } catch (err) {
+    if (err.data && typeof err.data === "object") {
+      CC.applyFieldErrors(form, err.data);
+      if (Object.keys(err.data).length === 0 || err.data.detail) {
+        general.textContent = CC.firstError(err.data); general.classList.add("show");
+      }
+    } else {
+      general.textContent = "Registration failed. Please check your details.";
+      general.classList.add("show");
+    }
+    btn.disabled = false; btn.innerHTML = "Create Account";
+  }
+});
+</script>
+{% endblock %}

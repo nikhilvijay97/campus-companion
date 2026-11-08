@@ -1,0 +1,12 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head">
+  <div><h1>My Listings</h1><p class="muted">Manage the items you've listed on the marketplace.</p></div>
+  <a href="{% url 'frontend:marketplace_upload' %}" class="btn btn-primary">+ Sell an Item</a>
+</div>
+<div id="my-grid"><div class="skeleton" style="height:200px"></div></div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/pages/marketplace_my.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head">
+  <div><h1>My Reports</h1><p class="muted">Track the status of reports you've submitted.</p></div>
+  <a href="{% url 'frontend:reports' %}" class="btn btn-primary">+ New Report</a>
+</div>
+<div id="rp-history"><div class="skeleton" style="height:200px"></div></div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/pages/reports_history.js' %}"></script>{% endblock %}

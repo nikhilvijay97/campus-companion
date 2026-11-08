@@ -1,0 +1,14 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'frontend:rental_list' %}">Rentals</a> / Rental Details</div>
+<div id="detail-wrap" class="row-2" style="grid-template-columns:1fr 1fr;gap:28px;align-items:start">
+  <div class="skeleton" style="height:380px"></div>
+  <div class="skeleton" style="height:380px"></div>
+</div>
+<div id="requests-section" class="mt-3"></div>
+{% endblock %}
+{% block extra_js %}
+<script>const RENTAL_ID = {{ rental_id }};</script>
+<script src="{% static 'js/pages/rental_detail.js' %}"></script>
+{% endblock %}

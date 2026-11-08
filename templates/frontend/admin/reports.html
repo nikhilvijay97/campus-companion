@@ -1,0 +1,16 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head"><div><h1>Reports Management</h1><p class="muted">Review and resolve student-submitted reports.</p></div></div>
+<div class="tab-row mb-2">
+  <button class="tab-btn active" data-status="OPEN">Open</button>
+  <button class="tab-btn" data-status="DISMISSED">Dismissed</button>
+  <button class="tab-btn" data-status="DELETED">Content Deleted</button>
+  <button class="tab-btn" data-status="USER_SUSPENDED">User Suspended</button>
+</div>
+<div id="arep-list"><div class="skeleton" style="height:200px"></div></div>
+<div id="arep-pagination" class="pagination"></div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/pages/cards.js' %}"></script>
+<script src="{% static 'js/pages/admin_reports.js' %}"></script>{% endblock %}

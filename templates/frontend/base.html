@@ -1,0 +1,117 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ page_title|default:"Campus Companion" }}</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+{% csrf_token %}
+<div class="app-shell">
+  <div class="sidebar-backdrop"></div>
+  <aside class="sidebar glass">
+    <div class="brand">
+      <div class="logo-dot">CC</div>
+      <span>Campus<br><small style="font-weight:600;font-size:11px;color:var(--ink-400)">Companion</small></span>
+    </div>
+
+    <nav style="overflow-y:auto;flex:1">
+      <div class="nav-group">
+        <a href="{% url 'frontend:dashboard' %}" class="nav-link {% if section == 'dashboard' %}active{% endif %}">
+          <span class="ico">🏠</span> Dashboard
+        </a>
+        <a href="{% url 'frontend:marketplace_list' %}" class="nav-link {% if section == 'marketplace' %}active{% endif %}">
+          <span class="ico">🛍️</span> Marketplace
+        </a>
+        <a href="{% url 'frontend:rental_list' %}" class="nav-link {% if section == 'rental' %}active{% endif %}">
+          <span class="ico">📦</span> Rentals
+        </a>
+        <a href="{% url 'frontend:community_list' %}" class="nav-link {% if section == 'community' %}active{% endif %}">
+          <span class="ico">📚</span> Community
+        </a>
+        <a href="{% url 'frontend:wishlist' %}" class="nav-link {% if section == 'wishlist' %}active{% endif %}">
+          <span class="ico">❤️</span> Wishlist
+        </a>
+        <a href="{% url 'frontend:chat_inbox' %}" class="nav-link {% if section == 'chat' %}active{% endif %}">
+          <span class="ico">💬</span> Messages
+        </a>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label">Account</p>
+        <a href="{% url 'frontend:rewards' %}" class="nav-link {% if section == 'rewards' %}active{% endif %}">
+          <span class="ico">🏆</span> Rewards
+        </a>
+        <a href="{% url 'frontend:notifications' %}" class="nav-link {% if section == 'notifications' %}active{% endif %}">
+          <span class="ico">🔔</span> Notifications
+        </a>
+        <a href="{% url 'frontend:reports' %}" class="nav-link {% if section == 'reports' %}active{% endif %}">
+          <span class="ico">🚩</span> Reports
+        </a>
+        <a href="{% url 'frontend:profile' %}" class="nav-link {% if section == 'profile' %}active{% endif %}">
+          <span class="ico">👤</span> Profile
+        </a>
+      </div>
+      {% if user.is_staff %}
+      <div class="nav-group">
+        <p class="nav-label">Admin</p>
+        <a href="{% url 'frontend:admin_dashboard' %}" class="nav-link {% if section == 'admin-dashboard' %}active{% endif %}"><span class="ico">📊</span> Overview</a>
+        <a href="{% url 'frontend:admin_students' %}" class="nav-link {% if section == 'admin-students' %}active{% endif %}"><span class="ico">🧑‍🎓</span> Students</a>
+        <a href="{% url 'frontend:admin_products' %}" class="nav-link {% if section == 'admin-products' %}active{% endif %}"><span class="ico">🛒</span> Products</a>
+        <a href="{% url 'frontend:admin_rentals' %}" class="nav-link {% if section == 'admin-rentals' %}active{% endif %}"><span class="ico">🗃️</span> Rentals</a>
+        <a href="{% url 'frontend:admin_resources' %}" class="nav-link {% if section == 'admin-resources' %}active{% endif %}"><span class="ico">📄</span> Resources</a>
+        <a href="{% url 'frontend:admin_rewards' %}" class="nav-link {% if section == 'admin-rewards' %}active{% endif %}"><span class="ico">🎁</span> Redemptions</a>
+        <a href="{% url 'frontend:admin_reports' %}" class="nav-link {% if section == 'admin-reports' %}active{% endif %}"><span class="ico">🚨</span> Reports</a>
+        <a href="{% url 'frontend:admin_password_resets' %}" class="nav-link {% if section == 'admin-password-resets' %}active{% endif %}"><span class="ico">🔑</span> Password Resets</a>
+      </div>
+      {% endif %}
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar" id="sidebar-avatar">{{ user.full_name|default:user.username|slice:":1"|upper }}</div>
+        <div style="min-width:0">
+          <div class="u-name" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px">{{ user.full_name|default:user.username }}</div>
+          <div class="u-role">{% if user.is_staff %}Administrator{% else %}Student{% endif %}</div>
+        </div>
+      </div>
+      <a href="#" data-logout class="nav-link" style="margin-top:6px;color:var(--rose-500)"><span class="ico">↩️</span> Logout</a>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="navbar">
+      <button class="nav-toggle icon-btn" aria-label="Menu">☰</button>
+      <div class="search-bar">
+        <span class="ico">🔎</span>
+        <input type="text" id="global-search" placeholder="Search products, notes, rentals…">
+      </div>
+      <div class="navbar-right">
+        <a href="{% url 'frontend:notifications' %}" class="icon-btn" title="Notifications">
+          🔔
+          <span id="notif-badge" class="nav-badge hidden" style="position:absolute;top:2px;right:2px;"></span>
+        </a>
+        <a href="{% url 'frontend:chat_inbox' %}" class="icon-btn" title="Messages">💬</a>
+        <a href="{% url 'frontend:wishlist' %}" class="icon-btn" title="Wishlist">❤️</a>
+        <a href="{% url 'frontend:marketplace_upload' %}" class="btn btn-primary btn-sm" style="margin-left:6px">+ Sell Item</a>
+      </div>
+    </header>
+
+    <main class="page-wrap">
+      {% if messages %}
+        <div class="mb-2">
+        {% for message in messages %}
+          <div class="toast {{ message.tags }}" style="position:static;margin-bottom:8px;">{{ message }}</div>
+        {% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+
+<script src="{% static 'js/api.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

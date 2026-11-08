@@ -1,0 +1,13 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'frontend:marketplace_list' %}">Marketplace</a> / Product Details</div>
+<div id="detail-wrap" class="row-2" style="grid-template-columns:1fr 1fr;gap:28px;align-items:start">
+  <div class="skeleton" style="height:420px"></div>
+  <div class="skeleton" style="height:420px"></div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>const PRODUCT_ID = {{ product_id }};</script>
+<script src="{% static 'js/pages/marketplace_detail.js' %}"></script>
+{% endblock %}

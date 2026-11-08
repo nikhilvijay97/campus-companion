@@ -1,0 +1,15 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+<div class="page-head"><div><h1>Resource Approvals</h1><p class="muted">Review question papers, notes and lab records. Duplicate question papers are auto-detected.</p></div></div>
+<div class="tab-row mb-2">
+  <button class="tab-btn active" data-status="PENDING">Pending</button>
+  <button class="tab-btn" data-status="APPROVED">Approved</button>
+  <button class="tab-btn" data-status="REJECTED">Rejected</button>
+</div>
+<div id="ar-grid"></div>
+<div id="ar-pagination" class="pagination"></div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/pages/cards.js' %}"></script>
+<script src="{% static 'js/pages/admin_resources.js' %}"></script>{% endblock %}
