@@ -1,4 +1,5 @@
 # Campus Companion — *"Where Students Connect"*
+![Django CI](https://github.com/nikhilvijay97/campus-companion/actions/workflows/ci.yml/badge.svg)
 
 A production-quality Django + MySQL backend for a verified-student marketplace,
 rental hub, academic resource-sharing community, and reward system.
